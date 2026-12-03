@@ -41,6 +41,11 @@
       "@nkzw/source": "./src/node/content.ts",
       "default": "./lib/node/content.mjs"
     },
+    "./og": {
+      "types": "./lib/og.d.mts",
+      "@nkzw/source": "./src/og.ts",
+      "default": "./lib/og.mjs"
+    },
     "./pinned-post": {
       "types": "./lib/generated/pinned-post.d.mts",
       "@nkzw/source": "./src/generated/pinned-post.tsx",
@@ -80,14 +85,13 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "build": "vp pack -d lib --target=es2022 --copy src/styles.css --copy src/tippy.css src/index.ts src/generated/blog-config.ts src/generated/pinned-post.tsx src/generated/posts.ts src/mdx/index.ts src/node/content.ts src/react.ts src/server.ts src/vite.ts",
+    "build": "vp pack -d lib --target=es2022 --copy src/styles.css --copy src/tippy.css src/index.ts src/generated/blog-config.ts src/generated/pinned-post.tsx src/generated/posts.ts src/mdx/index.ts src/node/content.ts src/og.ts src/react.ts src/server.ts src/vite.ts",
     "prepack": "vp run build",
     "prepare": "vp config"
   },
   "dependencies": {
     "@nkzw/core": "^1.3.1",
     "@nkzw/stack": "^2.3.2",
-    "@resvg/resvg-js": "^2.6.2",
     "@shikijs/rehype": "^4.6.0",
     "@shikijs/transformers": "^4.6.0",
     "@stefanprobst/rehype-extract-toc": "^3.0.0",
@@ -100,7 +104,6 @@
     "remark-gfm": "^4.0.1",
     "remark-mdx-frontmatter": "^6.0.0",
     "remark-smartypants": "^3.0.3",
-    "satori": "^0.63.2",
     "shiki": "^4.6.0",
     "tailwind-merge": "^3.7.0",
     "tippy.js": "^6.3.7",
@@ -116,7 +119,7 @@
     "@types/react-dom": "^19.3.0",
     "@types/unist": "^3.0.3",
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
-    "@void/react": "^1.10.0",
+    "@void/react": "^1.13.0",
     "oxlint": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -127,16 +130,16 @@
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
-    "void": "^1.10.0"
+    "void": "^1.13.0"
   },
   "peerDependencies": {
     "@mdx-js/rollup": "^3.1.0",
     "@tailwindcss/vite": "^4.0.0",
-    "@void/react": "^1.10.0",
+    "@void/react": "^1.13.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "vite": "^8.0.8",
-    "void": "^1.10.0"
+    "void": "^1.13.0"
   },
   "packageManager": "pnpm@12.21.0"
 }

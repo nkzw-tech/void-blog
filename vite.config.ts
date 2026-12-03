@@ -11,6 +11,7 @@ export default defineConfig({
         index: 'src/index.ts',
         mdx: 'src/mdx/index.ts',
         node: 'src/node/content.ts',
+        og: 'src/og.ts',
         react: 'src/react.ts',
         server: 'src/server.ts',
         vite: 'src/vite.ts',
@@ -21,7 +22,6 @@ export default defineConfig({
       external: [
         /^@mdx-js\//,
         /^@nkzw\//,
-        /^@resvg\//,
         /^@shikijs\//,
         /^node:/,
         /^react($|\/)/,
@@ -34,7 +34,6 @@ export default defineConfig({
         'date-fns',
         'gray-matter',
         'reading-time',
-        'satori',
         'shiki',
         'tailwind-merge',
         'tippy.js',

@@ -49,8 +49,9 @@ export default defineConfig({
     headers: {
       '/posts/*.md': ['Content-Type: text/markdown; charset=utf-8'],
     },
+    revalidate: { '/og/*': 86_400 },
   },
   worker: {
-    compatibility_date: '2025-12-17',
+    compatibility_date: '2026-03-24',
   },
 });

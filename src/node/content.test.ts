@@ -74,6 +74,11 @@ This is a post with some words.
     const { publishedPosts } = generateContent({ config, log: false, root });
 
     expect(publishedPosts).toHaveLength(1);
+    const imageRoute = join(root, 'routes/og/[filename].ts');
+    expect(readFileSync(imageRoute, 'utf8')).toContain('OgImageResponse');
+    expect(readFileSync(join(root, 'public/feed.xml'), 'utf8')).toContain(
+      'https://example.com/og/hello-world.png',
+    );
     expect(existsSync(join(root, 'src/posts/AllPosts.ts'))).toBe(false);
     expect(existsSync(join(root, 'src/posts/BlogConfig.ts'))).toBe(false);
     expect(existsSync(join(root, 'src/posts/PinnedPost.tsx'))).toBe(false);

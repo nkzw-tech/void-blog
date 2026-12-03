@@ -33,7 +33,7 @@ const getRelatedPosts = (post: BlogPost, posts: ReadonlyArray<BlogPost>) =>
     .filter(({ category }) => category && category === post.category)
     .filter(({ slug }) => slug !== post.slug);
 
-const getPostImage = (post: BlogPost, config: BlogGeneratedConfig) =>
+export const getPostImage = (post: BlogPost, config: BlogGeneratedConfig) =>
   post.image ??
   (config.ogImage ? getOGImage(post.slug, config) : config.site.socialImage);
 

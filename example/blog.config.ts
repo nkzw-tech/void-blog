@@ -11,7 +11,6 @@ export default defineBlog({
   mdxComponents: {
     Callout,
   },
-  ogImage: false,
   postTypeColors: {
     guide: 'emerald',
     reference: 'light',

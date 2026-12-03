@@ -15,7 +15,7 @@ A Void-native blogging framework for MDX blogs.
 Install `void-blog` and the Void peers from npm:
 
 ```sh
-pnpm add void-blog @void/react@^1.10.0 void@^1.10.0
+pnpm add void-blog @void/react@^1.13.0 void@^1.13.0
 ```
 
 ## Configure
@@ -108,6 +108,18 @@ export default function Layout({ children }: { children: ReactNode }) {
   return children;
 }
 ```
+
+## Open Graph images
+
+Published posts serve a 1200 × 630 PNG at `/og/<slug>.png` on demand. Post
+metadata and RSS prefer the post's explicit `image` when present. Set
+`ogImage: false` to use `site.socialImage` as the fallback and omit the route.
+
+Void renders locally with Chromium and uses Cloudflare Browser Run in production.
+Use a Worker compatibility date of `2026-03-24` or later and add
+`'/og/*': 86400` to `routing.revalidate` to reuse renders at the edge.
+When upgrading from 1.0, remove previously generated `public/og/<slug>.png`
+files so static assets cannot shadow the route.
 
 ## Scripts
 

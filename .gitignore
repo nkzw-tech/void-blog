@@ -12,7 +12,6 @@
 /example/public/.well-known
 /example/public/feed.xml
 /example/public/llms.txt
-/example/public/og
 /example/public/posts
 /example/public/sitemap.xml
 tsconfig.tsbuildinfo

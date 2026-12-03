@@ -12,6 +12,13 @@ catalog:
   vitest: ^5.1.0
 minimumReleaseAgeExclude:
   - '@nkzw/oxlint-config@3.0.0'
+  - '@void/deploy-cloudflare@1.13.0'
+  - '@void/deploy-core@1.13.0'
+  - '@void/edge@1.13.0'
+  - '@void/isr@1.13.0'
+  - '@void/platform@1.13.0'
+  - '@void/react@1.13.0'
+  - 'void@1.13.0'
 overrides:
   vite@*: 'catalog:'
   vitest@*: 'catalog:'
