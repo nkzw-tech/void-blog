@@ -11,20 +11,20 @@
     "@mdx-js/rollup": "^3.1.1",
     "@nkzw/stack": "^2.3.2",
     "@tailwindcss/vite": "^4.3.5",
-    "@void/react": "^1.13.0",
+    "@void/react": "^1.19.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-error-boundary": "^6.1.6",
+    "react-error-boundary": "^6.1.7",
     "tailwindcss": "^4.3.5",
     "vite": "catalog:",
-    "void": "^1.13.0",
+    "void": "^1.19.1",
     "void-blog": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vite-plus": "catalog:"
   }
 }
