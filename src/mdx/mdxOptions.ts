@@ -1,15 +1,8 @@
 import type { Options } from '@mdx-js/rollup';
 import rehypeShikiFromHighlighter from '@shikijs/rehype/core';
 import { transformerMetaHighlight } from '@shikijs/transformers';
-import rehypeExtractToc from '@stefanprobst/rehype-extract-toc';
-import withTocExport from '@stefanprobst/rehype-extract-toc/mdx';
-import rehypeSlug from 'rehype-slug';
-import remarkFrontmatter from 'remark-frontmatter';
-import remarkGfm from 'remark-gfm';
-import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
-import smartypants from 'remark-smartypants';
 import { createHighlighter } from 'shiki';
-import remarkInlineNotes from './remarkInlineNotes.ts';
+import { headings, syntax } from './plugins.ts';
 import shikiTransformerCodeTitle from './shikiTransformerCodeTitle.ts';
 import Dunkel from './themes/dunkel.json' with { type: 'json' };
 import Licht from './themes/licht.json' with { type: 'json' };
@@ -35,17 +28,9 @@ const mdxOptions: Options = {
         transformers: [shikiTransformerCodeTitle(), transformerMetaHighlight()],
       },
     ],
-    rehypeSlug,
-    rehypeExtractToc,
-    withTocExport,
+    ...headings,
   ],
-  remarkPlugins: [
-    remarkInlineNotes,
-    smartypants,
-    remarkGfm,
-    remarkFrontmatter,
-    remarkMdxFrontmatter,
-  ],
+  remarkPlugins: syntax,
 };
 
 export default mdxOptions;

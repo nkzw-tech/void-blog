@@ -1,15 +1,5 @@
 import type { ShikiTransformer } from 'shiki';
-
-const parseTitle = (raw: string | undefined) => {
-  if (!raw) {
-    return null;
-  }
-
-  const match = raw.match(
-    /(?:^|\s)title=(?:"([^"]+)"|'([^']+)'|(\S+))(?:\s|$)/,
-  );
-  return match?.[1] ?? match?.[2] ?? match?.[3] ?? null;
-};
+import parseTitle from './parseTitle.ts';
 
 export default function shikiTransformerCodeTitle(): ShikiTransformer {
   return {

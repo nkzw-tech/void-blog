@@ -55,6 +55,19 @@ export default defineConfig({
 });
 ```
 
+### Use your own code blocks
+
+To let a React component handle highlighting and copying, import the MDX options
+from `void-blog/mdx/components` instead of `void-blog/mdx`. Register your
+component as `mdxComponents.pre` in the blog config. Each fence supplies
+`code`, `language` (default `text`), and optional `name` from the fence title
+and `meta` from the original fence. This entry skips Shiki and retains heading
+links, contents, frontmatter and inline notes.
+
+If your site supplies its own styles, omit the Tailwind plugin and its install.
+
+### Use your own post route
+
 To replace the default post design, point the plugin at your own route
 component:
 

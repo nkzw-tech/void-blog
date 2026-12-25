@@ -133,12 +133,7 @@ import blogConfig from '${configImport ? toImportPath(pagesDir, configPath) : co
 
   writeFileIfChanged(
     join(pagesDir, '[slug].tsx'),
-    `import {
-  lazy,
-  Suspense,
-  type ComponentType,
-  type LazyExoticComponent,
-} from 'react';
+    `import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 ${generatedHeader}import type { BlogPostContent, BlogTableOfContents } from 'void-blog';
 ${routeAndConfigImports}
 import type { Props } from './[slug].server.ts';
@@ -157,7 +152,9 @@ const serverPosts = import.meta.env.SSR
       eager: true,
     })
   : ({} as Record<string, MdxModule>);
-const clientPosts = import.meta.glob<MdxModule>('${contentDirImportPath}/*.mdx');
+const clientPosts = import.meta.env.SSR
+  ? ({} as Record<string, () => Promise<MdxModule>>)
+  : import.meta.glob<MdxModule>('${contentDirImportPath}/*.mdx');
 
 const createPostRoute = (mod: MdxModule): ComponentType<Props> =>
   function PostRoute(props) {
@@ -201,11 +198,8 @@ export default function PostPage(props: Props) {
     return null;
   }
 
-  return (
-    <Suspense fallback={null}>
-      <PostRoute {...props} />
-    </Suspense>
-  );
+  // Let Void keep the current page visible until this post is ready.
+  return <PostRoute {...props} />;
 }
 `,
   );

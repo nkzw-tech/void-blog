@@ -10,6 +10,7 @@ export default defineConfig({
         'generated/posts': 'src/generated/posts.ts',
         index: 'src/index.ts',
         mdx: 'src/mdx/index.ts',
+        'mdx/components': 'src/mdx/components.ts',
         node: 'src/node/content.ts',
         og: 'src/og.ts',
         react: 'src/react.ts',
